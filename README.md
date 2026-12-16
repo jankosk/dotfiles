@@ -16,8 +16,3 @@
 - Rebind change input source: System Preferences > Keyboard > Shortcuts > Input Sources > Select the previous input source
 - Key Repeat -> Fast
 - Delay Until Repeat -> Short
-
-## Node
-
-- `npm completion >> ~/.zshrc`
-- `pnpm completion >> ~/.zshrc`

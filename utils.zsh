@@ -35,6 +35,7 @@ function uuid() {
   echo $(uuidgen | tr "[:upper:]" "[:lower:]")
 }
 
+# git branch prune
 function gbp {
   git fetch --prune --prune-tags                              # prune remotes & tags
   D=$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null | sed 's|^origin/||')
@@ -51,6 +52,36 @@ function gbp {
   done
 }
 
+# git worktree jump
+function wtj() {
+  local sel
+  sel=$(git worktree list --porcelain | awk '
+    /^worktree /{p=substr($0,10)}
+    /^branch /{b=substr($0,8); sub("refs/heads/","",b); printf "%-30s %s\n", b, p}
+    /^detached/{printf "%-30s %s\n", "(detached)", p}
+  ' | fzf --height 40% --reverse --prompt="worktree> ") || return
+  [ -n "$sel" ] && cd "${sel##* }"
+}
+
+function sbx-opencode {
+  # Safety guard: refuse to mount $HOME or root
+  if [[ "$PWD" == "$HOME" || "$PWD" == "/" ]]; then
+    echo "Refusing to run OpenCode sandbox in $PWD. cd into a project folder first."
+    return 1
+  fi
+  docker run -it --rm \
+    -p 127.0.0.1:19988:19988 \
+    -v "$PWD:/workspace" \
+    -v "opencode-config:/home/agent/.config/opencode" \
+    -v "opencode-data:/home/agent/.local/share/opencode" \
+    -v "opencode-bin:/home/agent/.local/bin" \
+    -v "browse-config:/home/agent/.config/browse" \
+    -v "browse-data:/home/agent/.local/share/browse" \
+    -e OPENCODE_PERMISSION='{"*":"allow"}' \
+    -w /workspace \
+    docker/sandbox-templates:opencode "$@"
+}
+
 # Aliases
 alias aliases="grep 'alias ' ~/utils.zsh"
 alias updatezshrc="source ~/.zshrc"
@@ -59,3 +90,7 @@ alias ls="ls --color=auto"
 alias ll="ls -lath"
 # macOS only
 alias nosleep="caffeinate -i"
+alias ld="lazydocker"
+
+# --- Custom stuff
+

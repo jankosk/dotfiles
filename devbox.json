@@ -26,6 +26,7 @@
     "neovim": "latest",
     "btop": "latest",
     "zoxide": "latest",
-    "lazydocker": "latest"
+    "lazydocker": "latest",
+    "ffmpeg": "latest"
   }
 }

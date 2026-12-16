@@ -33,3 +33,26 @@ source "$HOME/utils.zsh"
 
 # Paths
 export PATH="$HOME/bin:$PATH"
+export PATH="$HOME/.local/share/mise/shims:$PATH"
+
+export EDITOR="nvim"
+
+# Docker completions
+if command -v docker >/dev/null 2>&1; then
+  source <(docker completion zsh)
+fi
+# Kubernetes completions
+if command -v docker >/dev/null 2>&1; then
+  source <(kubectl completion zsh)
+fi
+# npm completions
+if command -v npm >/dev/null 2>&1; then
+  source <(npm completion)
+fi
+# pnpm completions
+if command -v pnpm >/dev/null 2>&1; then
+  source <(pnpm completion zsh)
+fi
+
+# --- Custom stuff
+
