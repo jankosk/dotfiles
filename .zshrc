@@ -42,7 +42,7 @@ if command -v docker >/dev/null 2>&1; then
   source <(docker completion zsh)
 fi
 # Kubernetes completions
-if command -v docker >/dev/null 2>&1; then
+if command -v kubectl >/dev/null 2>&1; then
   source <(kubectl completion zsh)
 fi
 # npm completions

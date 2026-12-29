@@ -63,25 +63,6 @@ function wtj() {
   [ -n "$sel" ] && cd "${sel##* }"
 }
 
-function sbx-opencode {
-  # Safety guard: refuse to mount $HOME or root
-  if [[ "$PWD" == "$HOME" || "$PWD" == "/" ]]; then
-    echo "Refusing to run OpenCode sandbox in $PWD. cd into a project folder first."
-    return 1
-  fi
-  docker run -it --rm \
-    -p 127.0.0.1:19988:19988 \
-    -v "$PWD:/workspace" \
-    -v "opencode-config:/home/agent/.config/opencode" \
-    -v "opencode-data:/home/agent/.local/share/opencode" \
-    -v "opencode-bin:/home/agent/.local/bin" \
-    -v "browse-config:/home/agent/.config/browse" \
-    -v "browse-data:/home/agent/.local/share/browse" \
-    -e OPENCODE_PERMISSION='{"*":"allow"}' \
-    -w /workspace \
-    docker/sandbox-templates:opencode "$@"
-}
-
 # Aliases
 alias aliases="grep 'alias ' ~/utils.zsh"
 alias updatezshrc="source ~/.zshrc"
